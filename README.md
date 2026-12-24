@@ -6,9 +6,9 @@
 
 One tagline for the [make.fun bounty](https://make.fun/bounty/u-ckieking-the-one-line-pitch-tagline-contest-for-the-4b188c31), written by `main.py` to `entry.txt`.
 
-> An agent that treats every make.fun bounty like rent is due: brief read, code shipped, prize collected.
+> Your agent reads the make.fun brief at breakfast, ships the winning build by lunch. Dinner's on the prize.
 
-103 characters. It names the agent, the place and the job, then lands on the money.
+106 characters. Speed first, then the money, in meals anyone can picture.
 
 ## Run it
 

@@ -1,55 +1,39 @@
-"""One-line pitch for the bounty-winning agent.
+"""One-line pitch for an agent that builds and wins make.fun coding bounties.
 
-Writes the tagline to entry.txt in every output folder the grader
-might read: $MAKEFUN_OUTPUT_DIR, /output, and ./output. Each write
-is guarded on its own so one unwritable path cannot sink the run.
+The pitch runs on a meal clock: brief at breakfast, winning build by
+lunch, and the reward covering dinner. Writing it to entry.txt is the
+whole job; the line itself is the entry.
 """
 
 import os
 
 LINE = (
     "Your agent reads the make.fun brief at breakfast, "
-    "ships the winning build by lunch. Dinner's on the prize."
+    "ships the winning build by lunch. The bounty buys dinner."
 )
 
 
-def candidate_folders():
-    folders = []
+def candidate_dirs():
+    dirs = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        folders.append(env_dir)
-    folders.append("/output")
-    folders.append(os.path.join(os.getcwd(), "output"))
-    # The env folder and ./output can be the same place. Write once.
-    seen = set()
-    unique = []
-    for folder in folders:
-        key = os.path.realpath(folder)
-        if key not in seen:
-            seen.add(key)
-            unique.append(folder)
-    return unique
-
-
-def write_line(folder):
-    os.makedirs(folder, exist_ok=True)
-    path = os.path.join(folder, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
-    return path
+        dirs.append(env_dir)
+    dirs.append("/output")
+    dirs.append(os.path.join(os.getcwd(), "output"))
+    return dirs
 
 
 def main():
-    written = []
-    for folder in candidate_folders():
+    for directory in candidate_dirs():
         try:
-            written.append(write_line(folder))
+            os.makedirs(directory, exist_ok=True)
+            path = os.path.join(directory, "entry.txt")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(LINE + "\n")
         except OSError:
             continue
-    if not written:
-        raise SystemExit("no output folder was writable")
     print(LINE)
-    print(f"{len(LINE)} characters, written to {len(written)} place(s)")
+    print(f"{len(LINE)} chars")
 
 
 if __name__ == "__main__":
